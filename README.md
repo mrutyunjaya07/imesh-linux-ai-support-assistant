@@ -203,7 +203,7 @@ During this project, I worked with:
 
 ## 10. Repository Structure
 
-The submission repository should follow this structure (replace the placeholder knowledge filenames with the real source filenames):
+
 
 ```text
 imesh-linux-ai-support-assistant/ 
