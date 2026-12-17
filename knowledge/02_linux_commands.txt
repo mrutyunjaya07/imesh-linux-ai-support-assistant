@@ -1,0 +1,69 @@
+LINUX COMMANDS
+
+NAVIGATION
+pwd prints the current directory.
+ls lists directory contents.
+ls -l shows detailed information; ls -a includes hidden entries; ls -lh uses readable sizes.
+cd /path changes directory; cd .. moves to the parent; cd ~ moves home; cd - returns to the previous directory.
+
+FILES AND DIRECTORIES
+mkdir reports creates a directory.
+mkdir -p projects/demo creates parent directories as needed.
+touch notes.txt creates an empty file if needed or updates its timestamp.
+cp source.txt backup.txt copies a file.
+cp -r source_dir backup_dir copies a directory recursively.
+mv old.txt new.txt renames or moves a file.
+rm file.txt removes a file.
+rmdir empty_dir removes an empty directory.
+rm -r directory removes a directory tree; verify the path first.
+
+READING FILES
+cat file.txt prints the whole file.
+less file.txt views a file page by page; press q to quit.
+head -n 20 file.txt prints the first 20 lines.
+tail -n 20 file.txt prints the last 20 lines.
+tail -f logfile follows new lines appended to a log.
+
+SEARCH
+grep "error" app.log searches matching lines.
+grep -i "error" app.log ignores case.
+grep -n "error" app.log shows line numbers.
+grep -r "TODO" ./project searches recursively.
+find /var/log -type f -name "*.log" finds log files.
+find . -type f -size +100M finds files larger than 100 MB below the current directory.
+
+FILE INFORMATION
+file document.bin identifies file type.
+stat file.txt displays metadata.
+du -sh directory summarizes directory size.
+df -h displays filesystem capacity and free space.
+
+REDIRECTION AND PIPES
+command > output.txt writes standard output and replaces the file.
+command >> output.txt appends standard output.
+command 2> errors.txt redirects standard error.
+command1 | command2 pipes standard output to another command.
+Example: ps aux | grep firefox
+
+PERMISSIONS
+chmod 644 file.txt sets owner read/write and group/others read.
+chmod +x script.sh adds execute permission.
+chown user:group file.txt changes ownership; system files may require sudo.
+
+SYSTEM INFORMATION AND PROCESSES
+whoami prints the current username.
+id shows user and group IDs.
+uname -a displays system and kernel information.
+free -h displays memory usage.
+uptime shows uptime and load averages.
+ps aux lists processes.
+top monitors processes interactively.
+kill PID sends the default termination signal. Use kill -9 only as a last resort.
+
+ARCHIVES
+tar -czf archive.tar.gz directory/ creates a gzip-compressed tar archive.
+tar -tzf archive.tar.gz lists its contents.
+tar -xzf archive.tar.gz extracts it. Inspect untrusted archives and destination paths first.
+
+SAFETY
+Be careful with rm -r, chmod -R, chown -R, disk-writing commands, and shell redirection. Check pwd and ls before destructive operations.

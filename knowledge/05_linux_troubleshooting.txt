@@ -1,0 +1,81 @@
+LINUX TROUBLESHOOTING: COMMON DIAGNOSTICS
+
+This guide provides safe first checks. Commands and service names vary across distributions. Read output carefully and do not apply destructive fixes until the cause is understood.
+
+1. DISK SPACE FULL
+Symptoms include applications failing to save, package operations failing, or 'No space left on device'.
+Run:
+df -h
+df -i
+du -xhd1 /var 2>/dev/null
+df -h checks filesystem capacity; df -i checks inode availability; du helps locate large directories. Identify specific files before removing anything. Do not blindly delete from /var/lib or system directories.
+
+2. HIGH CPU USAGE
+Run:
+top
+ps aux --sort=-%cpu | head
+Identify the process and check whether usage is sustained. Inspect application logs and configuration. Do not terminate unfamiliar system processes just because CPU usage is high.
+
+3. LOW MEMORY
+Run:
+free -h
+top
+ps aux --sort=-%mem | head
+Check available memory, swap, and processes using the most memory. Linux uses otherwise-free memory for caches, so low 'free' memory alone does not always mean a problem. Investigate workload spikes or application leaks before changing swap settings.
+
+4. NETWORK CONNECTIVITY
+Run:
+ip address
+ip route
+ping -c 4 1.1.1.1
+getent hosts example.com
+ip address checks interface addresses; ip route checks routing; ping tests basic IP reachability if ICMP is permitted; getent hosts tests name resolution through the system's configured name-service path. If IP connectivity works but hostname lookup fails, investigate DNS. A failed ping alone does not prove a host is down because ICMP may be blocked.
+
+5. SYSTEMD SERVICE FAILS
+Run:
+systemctl status service-name
+journalctl -u service-name -b --no-pager
+Inspect the error, configuration, dependencies, permissions, port conflicts, and disk space. Use the service's documented configuration-test command if available. Restart only after addressing the cause.
+
+6. APT PACKAGE OPERATION FAILS ON DEBIAN/UBUNTU
+Run:
+sudo apt update
+Review the complete error. Check network access, repository URLs, signing-key errors, disk space, and whether another package manager operation is active.
+If dpkg reports interrupted configuration, a common repair is:
+sudo dpkg --configure -a
+Run only after confirming no other package-management operation is active. Do not delete lock files to bypass a running package manager.
+
+7. PERMISSION DENIED
+Run:
+whoami
+id
+ls -l path
+ls -ld parent-directory
+Check ownership, permission bits, parent-directory traversal permissions, mount options, and whether elevated privileges are genuinely required. Avoid chmod 777 as a general fix.
+
+8. BOOT OR FILESYSTEM PROBLEM
+Record the exact boot message and identify whether failure occurs in firmware, bootloader, initramfs, or the running OS.
+From a working system:
+journalctl -b -p err
+journalctl -b -1 -p err
+Previous-boot logs may not exist if persistent journal storage is disabled. Do not run filesystem repair tools on a mounted filesystem. Use the filesystem's documented recovery procedure from a suitable rescue environment and back up important data.
+
+9. COMMAND NOT FOUND
+Run:
+command -v command-name
+type command-name
+echo "$PATH"
+Check spelling and whether the program is installed. If missing, identify the distribution and use its package manager. Do not download and execute random installation scripts.
+
+10. INFORMATION TO COLLECT
+When requesting Linux troubleshooting help, provide:
+- Distribution and version: cat /etc/os-release
+- Kernel: uname -r
+- Exact command used.
+- Complete error message.
+- Relevant service status and logs.
+- Recent configuration or package changes.
+- Whether the problem is reproducible.
+
+11. SAFETY PRINCIPLES
+Back up important data before risky changes. Understand commands before running them with sudo. Avoid destructive commands copied from untrusted sources. Do not expose passwords, API keys, private keys, or sensitive logs. Change one thing at a time and verify the result. Follow organizational incident and change-management procedures on business-critical systems.

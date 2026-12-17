@@ -1,0 +1,50 @@
+LINUX FUNDAMENTALS
+
+Linux is an open-source, Unix-like operating system kernel. A Linux distribution combines the kernel with system libraries, utilities, package management, and applications. Examples include Debian, Ubuntu, Fedora, and Arch Linux.
+
+KERNEL AND USER SPACE
+The kernel manages hardware resources and provides services to programs. Its responsibilities include process scheduling, memory management, device management, filesystems, and networking. User-space programs request kernel services through system calls.
+
+SHELL AND TERMINAL
+A terminal is an interface for entering and viewing text. A shell interprets commands. Common shells include Bash, Zsh, and Fish.
+Command structure: command [options] [arguments]
+Example: ls -l /home
+
+FILESYSTEM HIERARCHY
+/ is the root of the directory tree.
+- /etc: system configuration.
+- /home: regular users' home directories.
+- /root: root user's home directory.
+- /var: variable data such as logs and caches.
+- /tmp: temporary files.
+- /usr: applications, libraries, and documentation.
+- /dev: device files.
+- /proc and /sys: virtual filesystems exposing process, kernel, and device information.
+- /boot: bootloader and kernel-related files.
+
+PATHS
+An absolute path begins at /, e.g. /home/alex/Documents.
+A relative path is interpreted from the current directory.
+. means current directory; .. means parent directory; ~ usually means the current user's home directory.
+
+USERS AND PRIVILEGES
+The root account has administrative privileges. Regular users have limited permissions. Use sudo for an individual administrative command when authorized. Avoid routine work as root.
+
+ENVIRONMENT VARIABLES
+HOME is the user's home directory; PATH lists directories searched for commands; USER commonly identifies the current username.
+View a variable: echo "$HOME"
+View exported variables: printenv
+
+HELP
+man ls opens the manual page for ls. ls --help shows concise usage information. apropos keyword searches manual-page descriptions.
+
+PACKAGE MANAGEMENT
+Debian and Ubuntu commonly use APT:
+sudo apt update
+sudo apt install package-name
+sudo apt remove package-name
+Fedora commonly uses DNF:
+sudo dnf install package-name
+
+SAFETY
+Understand commands before running them, especially with sudo, recursive deletion, shell redirection, disk formatting, or device files. Verify paths before destructive operations.

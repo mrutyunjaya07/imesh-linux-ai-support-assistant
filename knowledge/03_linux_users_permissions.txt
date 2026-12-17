@@ -1,0 +1,63 @@
+LINUX USERS, GROUPS, OWNERSHIP, AND PERMISSIONS
+
+USERS AND GROUPS
+Linux uses users and groups to control access to files and resources. Each user has a UID and each group has a GID.
+id shows the current UID, primary group, and supplementary groups.
+whoami prints the current username.
+groups lists groups associated with the current user.
+
+PERMISSION CLASSES
+- User (u): file owner.
+- Group (g): users in the file's group.
+- Other (o): everyone else.
+Permissions:
+- Read (r) = 4
+- Write (w) = 2
+- Execute (x) = 1
+
+A listing such as -rwxr-xr-- describes a regular file, followed by owner rwx, group r-x, and other r-- permissions.
+
+NUMERIC MODES
+7 = read + write + execute.
+6 = read + write.
+5 = read + execute.
+4 = read only.
+chmod 755 script.sh gives the owner rwx and group/others r-x.
+chmod 644 notes.txt gives the owner rw- and group/others r--.
+chmod 600 private.key gives only the owner read/write access.
+
+SYMBOLIC MODES
+chmod u+x script.sh adds execute permission for the owner.
+chmod g-w file.txt removes group write permission.
+chmod o-r file.txt removes read permission for others.
+chmod a+r file.txt adds read permission for all classes.
+
+FILE VERSUS DIRECTORY PERMISSIONS
+For files, read permits viewing contents, write permits modifying contents, and execute permits running the file subject to other requirements.
+For directories, read permits listing entries, write permits creating/deleting/renaming entries subject to other rules, and execute permits traversing/searching the directory.
+
+OWNERSHIP
+ls -l file.txt shows owner and group.
+sudo chown alice file.txt changes the owner.
+sudo chown alice:developers file.txt changes owner and group.
+sudo chgrp developers file.txt changes the group.
+Recursive changes such as sudo chown -R alice:developers /some/path can affect many files. Verify the path carefully.
+
+SUDO
+sudo runs a command with elevated privileges when the user is authorized.
+Example: sudo systemctl restart ssh
+Use sudo only when needed. Do not share passwords or grant broad privileges without a reason.
+
+SPECIAL PERMISSION BITS
+Setuid can cause an executable to run with the file owner's effective user ID, subject to system rules.
+Setgid on a directory commonly makes new files inherit the directory's group.
+The sticky bit on shared directories such as /tmp helps prevent users from deleting entries they do not own.
+
+PERMISSION TROUBLESHOOTING
+For Permission denied:
+1. Check the path and parent directories.
+2. Inspect permissions with ls -l file and ls -ld directory.
+3. Check identity with id.
+4. Determine whether elevated privileges are genuinely required.
+5. Check whether the filesystem is mounted read-only.
+Do not use chmod 777 as a general fix; it grants broad access and can create security risks.

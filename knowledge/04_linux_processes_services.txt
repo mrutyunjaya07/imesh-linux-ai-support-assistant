@@ -1,0 +1,61 @@
+LINUX PROCESSES, SYSTEMD SERVICES, AND LOGS
+
+PROCESSES
+A process is a running instance of a program and has a process ID (PID).
+ps aux lists processes.
+ps -ef displays processes in another common format.
+pgrep firefox finds PIDs matching a process name.
+pstree displays a process tree when installed.
+
+RESOURCE MONITORING
+top shows live process and system resource information.
+htop is an interactive process viewer when installed.
+free -h shows memory and swap usage.
+uptime shows uptime and load averages. Load average is not simply a CPU percentage.
+
+SIGNALS
+kill PID sends SIGTERM by default, asking a process to terminate.
+kill -9 PID sends SIGKILL and prevents normal cleanup. Use it only when normal termination fails and the consequences are understood.
+pkill process-name targets processes matching a name pattern. Check the match carefully.
+
+SYSTEMD
+Many Linux distributions use systemd as the init system and service manager.
+systemctl status service-name shows service state.
+sudo systemctl start service-name starts a service.
+sudo systemctl stop service-name stops a service.
+sudo systemctl restart service-name restarts a service.
+sudo systemctl enable service-name enables startup at boot.
+sudo systemctl disable service-name disables automatic startup.
+systemctl is-active service-name checks whether it is active.
+Service names vary by distribution and installation.
+
+JOURNAL LOGS
+journalctl displays the systemd journal.
+journalctl -b shows current-boot logs.
+journalctl -u service-name shows logs for one service.
+journalctl -u service-name -b shows service logs from the current boot.
+journalctl -p err -b shows error-priority messages from the current boot.
+journalctl -f follows new journal entries.
+Some systems use traditional log files or different logging configurations.
+
+SERVICE TROUBLESHOOTING
+Start with:
+systemctl status service-name
+journalctl -u service-name -b --no-pager
+Inspect the exact error, configuration syntax, permissions, dependencies, ports, and available disk space. Do not repeatedly restart a failing service without inspecting its logs.
+
+HIGH CPU OR MEMORY
+Use top or htop to identify resource-heavy processes.
+Check memory and swap with free -h.
+Inspect application logs and determine whether high usage is sustained.
+Avoid killing unfamiliar system processes.
+
+DISK AND NETWORK CHECKS
+df -h shows filesystem capacity.
+du -xhd1 /var 2>/dev/null summarizes immediate subdirectories on the same filesystem on GNU du.
+ip address displays interfaces and addresses.
+ip route displays routing information.
+ss -tulpn lists listening TCP/UDP sockets; process details may require elevated privileges.
+
+SAFE PRACTICE
+Record exact errors, inspect status and logs, make one controlled change at a time, and verify the result. Understand the impact and have a recovery plan before changing critical services.
